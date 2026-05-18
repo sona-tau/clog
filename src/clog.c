@@ -131,5 +131,7 @@ void _clog_write_imm(ClogLevel level, const char *file, unsigned int line, const
 /// Append a log entry to a CLog. Called via the clogm() macro.
 void _clog_write_log(CLog *log, ClogLevel level, const char *file, unsigned int line, const char *func, const char *msg) {
 	ClogEntry e = make_entry(level, file, line, func, msg);
-	da_append(*log, e);
+	CLog arr = *log;
+	da_append(arr, e);
+	*log = arr;
 }
